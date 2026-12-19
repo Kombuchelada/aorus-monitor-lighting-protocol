@@ -1,0 +1,23 @@
+What the info query returned on an AORUS FO32U2P
+================================================
+
+`glowbar info` on Linux, 2026-12-18, against the owner's monitor. It sends the query
+report (CC 60) and reads the reply with GetFeature; PROTOCOL.md has the reply's layout.
+
+  Product:     ITE Tech. Inc. ITE Device(8595)
+  Firmware:    0.4.0.0
+  FO series:   yes
+  Chip ID:     0x0
+
+What that says about the reply's bytes:
+
+  - Firmware bytes at offsets 4..7 are 00 00 04 00. Glowbar prints them last byte first,
+    hence "0.4.0.0". Printed first byte first, the way OpenRGB's Fusion 2 USB controller
+    formats the same field, it reads "0.0.4.0".
+  - Byte 6 is 4, which is what marks the firmware as taking this command set.
+  - The product string at offsets 12..39 is empty: the "Product" line above is the USB
+    product name, which Glowbar prints when the reply has none.
+  - The chip ID at offsets 56..59 is 0.
+
+Not recorded here: the reply's other bytes (product, device number, strip detect,
+calibration). Nobody has dumped the raw 64 bytes yet.

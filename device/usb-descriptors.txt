@@ -1,0 +1,58 @@
+USB descriptors of the lighting controller in an AORUS FO32U2P
+==============================================================
+
+Read on Linux from /sys/bus/usb/devices/<device>/descriptors (the kernel's cached copy; the
+device itself wasn't opened). Strings are from the same directory's `manufacturer` and
+`product` files.
+
+Raw (52 bytes):
+
+  12 01 00 02 00 00 00 40 8d 04 95 82 03 00 01 02 00 01
+  09 02 22 00 01 01 00 e0 32
+  09 04 00 00 01 03 01 01 00
+  09 21 10 01 00 01 22 2e 00
+  07 05 81 03 40 00 01
+
+Device descriptor
+  bcdUSB              2.00
+  bDeviceClass        0 (per interface)
+  bMaxPacketSize0     64
+  idVendor            0x048D  (Integrated Technology Express, Inc.)
+  idProduct           0x8295
+  bcdDevice           0.03
+  iManufacturer       1  "ITE Tech. Inc."
+  iProduct            2  "ITE Device(8595)"
+  iSerialNumber       0  (none)
+  bNumConfigurations  1
+
+Configuration descriptor
+  wTotalLength        34
+  bNumInterfaces      1
+  bmAttributes        0xE0  (self powered, remote wakeup)
+  bMaxPower           100 mA
+
+Interface descriptor
+  bInterfaceNumber    0
+  bNumEndpoints       1
+  bInterfaceClass     3  (HID)
+  bInterfaceSubClass  1  (boot interface)
+  bInterfaceProtocol  1  (keyboard)
+
+HID descriptor
+  bcdHID              1.10
+  bNumDescriptors     1
+  report descriptor   46 bytes (see hid-report-descriptor.txt)
+
+Endpoint descriptor
+  bEndpointAddress    0x81  (EP 1 IN)
+  bmAttributes        3     (interrupt)
+  wMaxPacketSize      64
+  bInterval           1
+
+Notes
+  - Full speed (12 Mbit/s).
+  - The product string says 8595 while idProduct is 0x8295. Match on the IDs.
+  - The lighting traffic is feature reports on the control endpoint. Nothing here uses the
+    interrupt endpoint.
+  - The controller is behind the monitor's built-in USB hub, so it's only there when the
+    monitor's USB-C or USB-B upstream cable goes to the computer.

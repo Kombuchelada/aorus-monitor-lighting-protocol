@@ -1,0 +1,44 @@
+HID report descriptor of the lighting controller in an AORUS FO32U2P
+====================================================================
+
+Read on Linux from /sys/bus/hid/devices/0003:048D:8295.*/report_descriptor (the kernel's
+cached copy; the device itself wasn't opened).
+
+Raw (46 bytes):
+
+  06 89 ff 09 10 a1 01 85 5a 09 01 15 00 26 ff 00 75 08 95 10 b1 00 c0
+  06 89 ff 09 cc a1 01 85 cc 09 01 15 00 26 ff 00 75 08 95 3f b1 00 c0
+
+Decoded:
+
+  06 89 ff     Usage Page (Vendor 0xFF89)
+  09 10        Usage (0x10)
+  a1 01        Collection (Application)
+  85 5a          Report ID (0x5A)
+  09 01          Usage (0x01)
+  15 00          Logical Minimum (0)
+  26 ff 00       Logical Maximum (255)
+  75 08          Report Size (8)
+  95 10          Report Count (16)
+  b1 00          Feature (Data, Array, Absolute)
+  c0           End Collection
+
+  06 89 ff     Usage Page (Vendor 0xFF89)
+  09 cc        Usage (0xCC)
+  a1 01        Collection (Application)
+  85 cc          Report ID (0xCC)
+  09 01          Usage (0x01)
+  15 00          Logical Minimum (0)
+  26 ff 00       Logical Maximum (255)
+  75 08          Report Size (8)
+  95 3f          Report Count (63)
+  b1 00          Feature (Data, Array, Absolute)
+  c0           End Collection
+
+Notes
+  - Two top-level collections on one interface. The lighting one is usage page 0xFF89,
+    usage 0xCC: feature report ID 0xCC, 63 bytes of data, so 64 bytes with the ID.
+  - Report 0x5A (usage 0x10, 16 bytes of data) is not used by anything described in this
+    repository. What it does isn't known here.
+  - On Windows each top-level collection is its own HID device path, so open the one whose
+    usage is 0xCC. On Linux there's one hidraw node for both.
