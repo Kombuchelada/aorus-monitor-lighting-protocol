@@ -4,11 +4,12 @@ For whoever writes the OpenRGB controller. This page lines the monitor's protoco
 ([PROTOCOL.md](PROTOCOL.md)) up against what OpenRGB already has, so you can see how much is
 shared and what's different.
 
-**There is no OpenRGB code in this repository, on purpose.** OpenRGB's
+**This page and the sample are not a submission.** OpenRGB's
 [contributing guide](https://gitlab.com/CalcProgrammer1/OpenRGB/-/blob/master/CONTRIBUTING.md)
 doesn't accept AI-generated submissions, and this repository was written with an AI
-assistant ([README](README.md#how-this-was-made)). It gives the facts about the device. The
-controller has to be written, understood and tested by a person.
+assistant ([README](README.md#how-this-was-made)). This page gives the facts about the
+device, and [openrgb-sample/](openrgb-sample/) has a sample controller built from them. The
+controller that goes to OpenRGB has to be written, understood and tested by a person.
 
 OpenRGB references are to `master` at commit `b387c49f` (2026-12-18).
 
@@ -145,6 +146,9 @@ Which modes take which settings:
   every effect at every speed, and for Static at every brightness. A controller that builds
   the same bytes for the same settings is sending what has been proven on the FO32U2P.
 - The control reports are in the same file: `CC 60`, `CC 20 01`, `CC 28 03`, `CC 32 00`.
+- [openrgb-sample/test/](openrgb-sample/test/) shows one way to do that check with no
+  device: it swaps hidapi for a recorder and compares what the sample driver sends with the
+  vectors.
 - To see the reports on a real monitor before writing anything,
   [Glowbar](https://github.com/Kombuchelada/glowbar) has a command-line tool for macOS and
   Linux: `glowbar info` only reads, and `glowbar set <effect>` sends one effect.

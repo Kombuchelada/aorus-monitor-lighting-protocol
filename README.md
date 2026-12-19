@@ -21,6 +21,7 @@ effects.
 | [vectors/protocol-vectors.txt](vectors/protocol-vectors.txt) | The exact 64 bytes of every report: 4 control reports and 108 effect reports |
 | [device/](device/) | The controller's USB descriptors, HID report descriptor and info reply, from an FO32U2P |
 | [tools/](tools/) | Two small Python scripts that decode the vectors and check the documents against them |
+| [openrgb-sample/](openrgb-sample/) | A sample OpenRGB controller to base a real one on. AI-written, never run on a monitor: [read its page first](openrgb-sample/README.md) |
 
 ## Which monitors
 
@@ -41,10 +42,13 @@ Plainly, because it matters to some projects:
   and its two encoders (Swift and Rust) are both tested against
   [the vectors](vectors/protocol-vectors.txt). The descriptors in [device/](device/) were
   read from that monitor.
-- **There is no OpenRGB code here, and there won't be.** OpenRGB
-  [doesn't accept AI-generated submissions](https://gitlab.com/CalcProgrammer1/OpenRGB/-/blob/master/CONTRIBUTING.md).
-  This is documentation of a device, for a person to write a controller from. If you maintain
-  a project with a rule like that and would rather not use this at all, that's understood.
+- **Nothing here is a submission to OpenRGB.** OpenRGB
+  [doesn't accept AI-generated submissions](https://gitlab.com/CalcProgrammer1/OpenRGB/-/blob/master/CONTRIBUTING.md),
+  and expects contributors to understand and vet what they submit. The documents describe a
+  device. [openrgb-sample/](openrgb-sample/) is a sample controller, AI-written like the
+  rest and labelled so in every file, for a person to read and base their own work on. If
+  you maintain a project with a rule like that and would rather not use any of this, that's
+  understood.
 - What hasn't been tried is said so, in [PROTOCOL.md](PROTOCOL.md#what-isnt-known) and
   [OPENRGB.md](OPENRGB.md#things-to-settle-while-writing-it).
 
@@ -53,9 +57,11 @@ Plainly, because it matters to some projects:
 ```sh
 tools/decode-vectors.py --check   # effect-reports.md is what the vectors decode to
 tools/check-tables.py             # the tables in PROTOCOL.md match the vectors
+openrgb-sample/test/run.sh        # the sample controller sends exactly the vectors' bytes
 ```
 
-Both need only Python 3, read files, and send nothing to any device.
+The first two need only Python 3 and the third only g++. They read files and send nothing
+to any device.
 
 The vectors are a copy of
 [`docs/protocol-vectors.txt`](https://github.com/Kombuchelada/glowbar/blob/818301ac0cfcecd311da03d7bbc8c483f0dbe775/docs/protocol-vectors.txt)
@@ -70,7 +76,8 @@ one effect, so you can watch what each report does before writing anything.
 
 ## Help wanted
 
-- Someone to write the OpenRGB controller. [OPENRGB.md](OPENRGB.md) is for you.
+- Someone to write the OpenRGB controller. [OPENRGB.md](OPENRGB.md) and
+  [openrgb-sample/](openrgb-sample/) are for you.
 - Anyone with another AORUS monitor: what `glowbar info` prints on it, and whether the
   effects work.
 - Per-LED control of the bar, which isn't worked out
@@ -85,5 +92,6 @@ GIGABYTE Technology Co., Ltd. GIGABYTE and AORUS are trademarks of their owners 
 here only to say which monitors this is about. Sending commands to your monitor is at your
 own risk.
 
-[MIT](LICENSE). The facts about the device aren't anyone's to license; use them however you
-like.
+[MIT](LICENSE), except [openrgb-sample/](openrgb-sample/), which is
+[GPL-2.0-or-later](openrgb-sample/LICENSE) like OpenRGB. The facts about the device aren't
+anyone's to license; use them however you like.
